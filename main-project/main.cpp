@@ -36,7 +36,8 @@ int main()
 {
     cout << "Лабораторная работа №8. GIT\n";
     cout << "Вариант №1. Результаты марафона\n";
-    cout << "Автор: Евгений Солодухин\n\n";
+    cout << "Автор: Евгений Солодухин\n";
+    cout << "Группа: 26Пинж1д\n\n";
     marathon_result* results[MAX_FILE_ROWS_COUNT];
 
     int size;
