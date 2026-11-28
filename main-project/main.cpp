@@ -1,9 +1,36 @@
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
 #include "marathon_result.h"
 #include "file_reader.h"
 #include "constants.h"
+
+int to_seconds(day_time t)
+{
+    return t.hours * 3600 + t.minutes * 60 + t.seconds;
+}
+
+void output_time(int total)
+{
+    cout << setfill('0') << setw(2) << total / 3600 << ":"
+         << setw(2) << total % 3600 / 60 << ":"
+         << setw(2) << total % 60 << setfill(' ');
+}
+
+void output(marathon_result* r)
+{
+    cout << "Номер...........: " << r->number << "\n";
+    cout << "Участник........: " << r->participant.last_name << "\t" 
+         << r->participant.first_name << "\t" << r->participant.middle_name << "\n";
+    cout << "Старт...........: ";
+    output_time(to_seconds(r->start));
+    cout << "\nФиниш...........: ";
+    output_time(to_seconds(r->finish));
+    cout << "\nРезультат.......: ";
+    output_time(to_seconds(r->finish) - to_seconds(r->start));
+    cout << "\nКлуб............: " << r->club << "\n\n";
+}
 
 int main()
 {
@@ -17,15 +44,10 @@ int main()
     try
     {
         read("data.txt", results, size);
+        cout << "***** Результаты марафона *****\n\n";
         for(int i = 0; i < size; i++)
         {
-            cout << results[i]->number << "\n";
-            cout << results[i]->participant.last_name << "\n";
-            cout << results[i]->participant.first_name << "\n";
-            cout << results[i]->participant.middle_name << "\n";
-            cout << results[i]->start.hours << "\t" << results[i]->start.minutes << "\t" << results[i]->start.seconds << "\n";
-            cout << results[i]->finish.hours << "\t" << results[i]->finish.minutes << "\t" << results[i]->finish.seconds << "\n";
-            cout << "\n";
+            output(results[i]);
         }
         for(int j = 0; j < size; j++)
         {
