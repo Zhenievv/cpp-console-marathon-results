@@ -3,7 +3,7 @@
 
 #include "constants.h"
 
-struct time
+struct day_time
 {
     int hours;
     int minutes;
@@ -20,9 +20,9 @@ struct person
 struct marathon_result
 {
     int number;
-    person;
-    time start;
-    time finish;
+    person participant;
+    day_time start;
+    day_time finish;
     char club[MAX_STRING_SIZE];
 };
 
