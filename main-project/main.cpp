@@ -5,11 +5,8 @@ using namespace std;
 #include "marathon_result.h"
 #include "file_reader.h"
 #include "constants.h"
-
-int to_seconds(day_time t)
-{
-    return t.hours * 3600 + t.minutes * 60 + t.seconds;
-}
+#include "filter.h"
+#include "processing.h"
 
 void output_time(int total)
 {
@@ -50,9 +47,57 @@ int main()
         {
             output(results[i]);
         }
-        for(int j = 0; j < size; j++)
+
+        bool (*check_func)(marathon_result*) = NULL;
+
+        cout << "\nВыберите способ фильтрации:\n";
+        cout << "1)Участники из клуба 'Спартак'\n";
+        cout << "2)Участники, у которых время забега лучше 2:50:00\n";
+        cout << "3)Лучшее время забега\n";
+        cout << "\nВведите номер выбранного пункта: ";
+        int digit;
+        cin >> digit;
+        cout << "\n";
+
+        switch(digit)
         {
-            delete results[j];
+            case 1:
+            {
+                check_func = check_marathon_result_by_club;
+                cout << "***** Участники из клуба 'Спартак' *****\n";
+            break;
+            }
+            case 2:
+            {
+                check_func = check_marathon_result_by_time;
+                cout << "***** Участники с результатом лучше 2:50:00 *****\n";
+            break;
+            }
+            case 3:
+            {
+                int seconds = process(results, size);
+                cout << "***** Лучшее время забега *****\n";
+                output_time(seconds);
+                cout << "\n";
+            break;
+            }
+            default:
+                throw "Такого номера нет";
+        }
+        if(check_func)
+        {
+            int new_size;
+			marathon_result** filtered = filter(results, size, check_func, new_size);
+			for (int j = 0; j < new_size; j++)
+			{
+				output(filtered[j]);
+			}
+			delete[] filtered;
+        }
+
+        for(int k = 0; k < size; k++)
+        {
+            delete results[k];
         }
     }
     catch(const char* error)    
