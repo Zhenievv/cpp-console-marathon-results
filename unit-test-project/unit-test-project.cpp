@@ -46,7 +46,7 @@ void test_2()
 {
     marathon_result a = make_result(9, 0, 0, 11, 45, 12); // 9912 с
 	marathon_result* array[] = {&a};
-	check("один участник", 9999, process(array, 1));
+	check("один участник", 9912, process(array, 1));
 }
 
 void test_3()
